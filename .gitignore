@@ -38,3 +38,5 @@ lerna-debug.log*
 .well-known
 
 .vscode/
+/src/assets/img/
+/src/ads.html
