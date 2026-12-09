@@ -36,3 +36,5 @@ lerna-debug.log*
 
 # Let's Encrypt / hosting-panel ACME challenge files (server-specific, regenerated on renewal)
 .well-known
+
+.vscode/
