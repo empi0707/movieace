@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -13,7 +13,17 @@ const injectAds = () => ({
   },
 })
 
-// https://vitejs.dev/config/
+// Let static servers resolve /movies/ without a Vue Router rewrite.
+const moviesEntry: Plugin = {
+  name: 'movies-entry',
+  enforce: 'post',
+  generateBundle(_, bundle) {
+    const index = bundle['index.html']
+    if (index?.type !== 'asset') this.error('Missing index.html in Vite output')
+    this.emitFile({ type: 'asset', fileName: 'movies/index.html', source: index.source })
+  },
+}
+
 export default defineConfig({
-  plugins: [vue(), injectAds()],
+  plugins: [vue(), injectAds(), moviesEntry],
 })

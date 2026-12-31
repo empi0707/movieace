@@ -106,7 +106,7 @@ const primaryNav: NavItem[] = [
     {
         label: 'Movies',
         path: '/movies',
-        match: p => p === '/movies' || p.startsWith('/movie/'),
+        match: p => p === '/movies' || p === '/movies/' || p.startsWith('/movie/'),
         num: 2
     },
     {
